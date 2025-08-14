@@ -117,6 +117,11 @@ export default {
       deep: true
     }
   },
+  provide() {
+    return {
+      todoListName: '这是一个学习案例'
+    }
+  },
   created() {
     // 从localStorage加载数据
     this.loadTodos();
@@ -126,6 +131,17 @@ export default {
     console.log('TodoList mounted');
     // 使用 mitt 监听事件
     bus.on('todo-added', this.handleTodoAdded);
+    console.log('this.$data------------------>', this.$data);
+    console.log('this.$props------------------>', this.$props);
+    console.log('this.$el------------------>', this.$el);
+    console.log('this.$options------------------>', this.$options);
+    console.log('this.$parent------------------>', this.$parent);
+    console.log('this.$root------------------>', this.$root);
+    console.log('this.$refs------------------>', this.$refs);
+    console.log('this.$watch()------------------>', this.$watch);
+    console.log('this.$emit()------------------>', this.$emit);
+    console.log('this.$forceUpdate------------------>', this.$forceUpdate);
+    console.log('this.$nextTick------------------>', this.$nextTick);
   },
   beforeDestroy() {
     // 清理事件监听

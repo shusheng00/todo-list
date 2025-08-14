@@ -15,10 +15,15 @@
 <script>
 export default {
   name: 'AddTodo',
+  inject: ['todoListName'],
   data() {
     return {
       newTodo: ''
     }
+  },
+  mounted() {
+    console.log('provide/inject示例, todoListName', this.todoListName)
+    this.$refs.todoInput.focus();
   },
   methods: {
     addTodo() {
@@ -31,9 +36,7 @@ export default {
       this.newTodo = '';
     }
   },
-  mounted() {
-    this.$refs.todoInput.focus();
-  }
+  
 }
 </script>
 
